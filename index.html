@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ وداعاً دفعة ثانوية عامة 2026 ✦</title>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-purple: #8e2de2;
+            --neon-cyan: #00f2fe;
+            --dark-core: #0a0813;
+            --text-light: #f5f5f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-core);
+            color: var(--text-light);
+            line-height: 2;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        #video-gate-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #050409;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .video-screen {
+            width: 90%;
+            max-width: 850px;
+            aspect-ratio: 16 / 9;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(142, 45, 226, 0.3);
+            border: 2px solid #1a153a;
+        }
+
+        .video-screen video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .next-gate {
+            margin-top: 40px;
+            cursor: pointer;
+            padding: 14px 45px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #4a00e0, #8e2de2);
+            border-radius: 50px;
+            box-shadow: 0 0 15px rgba(142, 45, 226, 0.4);
+            transition: 0.3s ease;
+            border: none;
+            letter-spacing: 1px;
+        }
+
+        .next-gate:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        #main-site-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease;
+        }
+
+        header {
+            padding: 90px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple), 0 0 40px var(--neon-cyan);
+            animation: textPulse 2s infinite alternate;
+        }
+
+        .wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .neon-board {
+            background: rgba(20, 16, 43, 0.7);
+            padding: 55px;
+            border-radius: 30px;
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 20px rgba(142, 45, 226, 0.2), inset 0 0 20px rgba(142, 45, 226, 0.2);
+            text-align: center;
+            margin-bottom: 60px;
+            backdrop-filter: blur(10px);
+        }
+
+        .neon-board h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 35px;
+            text-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        .neon-board p {
+            font-size: 1.35rem;
+            color: #e0dcf5;
+            text-align: justify;
+            word-spacing: 2px;
+            min-height: 200px;
+        }
+
+        /* مظهر مؤشر الكتابة التلقائية */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .entry-box {
+            background: rgba(15, 12, 30, 0.8);
+            padding: 45px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            margin-bottom: 80px;
+        }
+
+        .entry-box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .field-wrap {
+            margin-bottom: 20px;
+        }
+
+        .field-wrap input, .field-wrap textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #201a41;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            background: #110d26;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .field-wrap input:focus, .field-wrap textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-push {
+            background: linear-gradient(135deg, #4a00e0, #8e2de2);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 16px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 20px rgba(142, 45, 226, 0.4);
+            transition: 0.2s;
+        }
+
+        .btn-push:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--neon-purple);
+        }
+
+        .feed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .user-card {
+            background: #14112a;
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 4px solid var(--neon-cyan);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: emerge 0.6s ease-out;
+        }
+
+        .closure-zone {
+            padding: 130px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .closure-zone h2 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #b3a7ff, var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .closure-zone .badge {
+            font-size: 1.6rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            margin-bottom: 35px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .closure-zone .quote {
+            font-size: 1.45rem;
+            max-width: 750px;
+            margin: 0 auto;
+            font-style: italic;
+            color: #cbbfff;
+            text-shadow: 0 0 5px rgba(142, 45, 226, 0.5);
+        }
+
+        footer {
+            background: #050409;
+            color: #555;
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #110d26;
+        }
+
+        footer p {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #888;
+        }
+
+        .signature {
+            display: inline-block;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #fff;
+            padding: 10px 25px;
+            border: 2px solid var(--neon-purple);
+            border-radius: 50px;
+            text-shadow: 0 0 5px #fff, 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple), inset 0 0 10px var(--neon-purple);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes textPulse {
+            0% { text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-cyan); }
+            100% { text-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-pink); }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                text-shadow: 0 0 4px #fff, 0 0 8px var(--neon-purple), 0 0 30px var(--neon-cyan);
+                box-shadow: 0 0 8px var(--neon-purple), inset 0 0 8px var(--neon-purple);
+            }
+            100% {
+                text-shadow: 0 0 6px #fff, 0 0 16px var(--neon-purple), 0 0 40px var(--neon-cyan);
+                box-shadow: 0 0 18px var(--neon-purple), inset 0 0 12px var(--neon-purple);
+                transform: scale(1.02);
+            }
+        }
+
+        @keyframes emerge {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.4rem; }
+            .closure-zone h2 { font-size: 2.8rem; }
+            .neon-board { padding: 35px; }
+            .neon-board p { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" src="song.mp3" loop></audio>
+
+    <div id="video-gate-screen">
+        <div class="video-screen">
+            <video id="intro-player" autoplay playsinline controls>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+        <button class="next-gate" onclick="enterMainSite()">Next 🚀</button>
+    </div>
+
+    <div id="main-site-content">
+        <header>
+            <h1>✨ فَرَكْشْ ثَانَوِيَّة عَامَّة 2026 ✨</h1>
+        </header>
+
+        <div class="wrapper">
+            
+            <section class="neon-board">
+                <h2>﴿ إِلَى هُنَا وَتَنْتَهِي الحِكَايَةُ.. 🎓 ﴾</h2>
+                <p id="autotyped-letter" class="typing-cursor"></p>
+            </section>
+
+            <section class="entry-box">
+                <h2>❖ تَخْلِيدُ ذِكْرَى غَالِيَةٍ ✍️</h2>
+                <p style="text-align: center; margin-bottom: 25px; color: #aaa;">اكتب أهم موقف حصل ليك في السنة دي عشان يفضل هنا للأبد</p>
+                
+                <form id="main-form">
+                    <div class="field-wrap">
+                        <input type="text" id="input-name" placeholder="✍️ اسمك أو لقبك المميز..." required>
+                    </div>
+                    <div class="field-wrap">
+                        <textarea id="input-msg" rows="4" placeholder="✨ احكي لنا أهم ذكرى وموقف مش هتنساه في تالتة ثانوي..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-push">حفظ الذكرى في سجل التاريخ 🚀</button>
+                </form>
+
+                <div class="feed-grid" id="wall-display"></div>
+            </section>
+
+        </div>
+
+        <div class="closure-zone">
+            <span class="badge">✦ 16 يوليو 2026 ✦</span>
+            <h2>وداعاً دفعة 2026</h2>
+            <p class="quote">"لم تكن مجرد سنة دراسية عابرة في جدول حياتنا، بل كانت رحلة عمر الطويلة، المليئة بالدموع والضحكات، بالتعب والانتصارات، ستبقى محفورة بكل تفاصيلها النقية في وجداننا دائمًا وعبر السنين."</p>
+        </div>
+
+        <footer>
+            <p>جميع الحقوق محفوظة لدفعه 2026 ©</p>
+            <div style="margin-top: 15px;">
+                <span class="signature">Dev/Ahmed Abdallah</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // محاولة تشغيل الفيديو تلقائياً بالصوت فور تحميل الصفحة
+        window.addEventListener('load', () => {
+            const player = document.getElementById('intro-player');
+            player.play().catch(err => {
+                console.log("المتصفح حظر التشغيل التلقائي بالصوت: قم بالتفاعل مع الصفحة أو اضغط تشغيل.");
+            });
+        });
+
+        // النص المؤثر الطويل جداً والمكثف لتأثير الكتابة التلقائية
+        const textToType = "إلى هنا وتنتهي الرحلة الطويلة الممتلئة بالتفاصيل التي لن تموت أبداً في ذاكرتنا. نغلق اليوم كتاباً طويلاً من السهر، والتعب، والضغط النفسي الرهيب الذي عشنا أدق تفاصيله يوماً بعد يوم على مدار عام كامل في \"تالتة ثانوي\". مررنا معاً بأيام بدت لنا كالجبال، شعرنا فيها أحياناً بالعجز الشديد، وتملكنا الخوف والإحباط، ودخلنا لجان الامتحانات بقلوب ترتجف وأعين تتطلع للسماء.. ولكن بعون الله وفضله، ثم بصمودكم الأسطوري، هان كل صعب ومرت تلك الأيام بمرها وحلوها. لقد حاربتم بكل ما تملكون من طاقة وشغف، واجهتم القلق بالنضال، ولن تنسى الأيام سهركم ولا محاولاتكم الصادقة والمستمرة رغم كل سقوط. اليوم نقف جميعاً على خط النهاية برؤوس مرفوعة، فخورين بكل لحظة انكسار تحولت لقوة، وبكل تجربة قاسية صنعت منا وحوشاً حقيقيين قادرين على مواجهة العالم. انتهت أيام المذاكرة الطويلة، وبقيت الذكريات والروابط التي صنعناها في عمق الصعاب لتظل خالدة. ألف مبروك لكل بطل وبطلة من وحوش هذه الدفعة انتهاء هذه المعركة التاريخية الاستثنائية.. وداعاً تالتة ثانوي بكل ما كان فيكِ من دموع وتحديات، ومرحباً بالمستقبل الجديد الذي يفتح ذراعيه وينتظرنا بشغف لنكتب فيه أمجاداً أعظم وأجمل ونحقق كل أحلامنا المؤجلة!";
+
+        function startTypingEffect() {
+            const targetEl = document.getElementById('autotyped-letter');
+            let index = 0;
+            
+            function typeNextChar() {
+                if (index < textToType.length) {
+                    targetEl.textContent += textToType.charAt(index);
+                    index++;
+                    // سرعة طباعة الحروف (بالملي ثانية) لتظهر بشكل رائع وانسيابي
+                    setTimeout(typeNextChar, 35); 
+                } else {
+                    targetEl.classList.remove('typing-cursor');
+                }
+            }
+            typeNextChar();
+        }
+
+        function enterMainSite() {
+            const gateScreen = document.getElementById('video-gate-screen');
+            const mainContent = document.getElementById('main-site-content');
+            const audio = document.getElementById('bg-audio');
+            const player = document.getElementById('intro-player');
+
+            player.pause();
+
+            gateScreen.style.opacity = '0';
+            gateScreen.style.visibility = 'hidden';
+
+            mainContent.style.display = 'block';
+            setTimeout(() => {
+                mainContent.style.opacity = '1';
+                mainContent.style.visibility = 'visible';
+                // بدء تأثير الكتابة التلقائية للرسالة فور ظهور الموقع الرئيسي
+                startTypingEffect();
+            }, 50);
+
+            audio.play().catch(err => console.log(err));
+        }
+
+        let dataCore = JSON.parse(localStorage.getItem('_local_posts')) || [];
+        const wallGrid = document.getElementById('wall-display');
+        const formObj = document.getElementById('main-form');
+
+        function updateWall() {
+            wallGrid.innerHTML = ''; 
+            dataCore.forEach(data => {
+                const block = document.createElement('div');
+                block.className = 'user-card';
+                block.innerHTML = `
+                    <p style="font-style: italic; color: #ddd;">"${data.text}"</p>
+                    <span style="color: var(--neon-cyan); font-weight: bold; display:block; text-align:left; margin-top:10px;">✨ - ${data.name}</span>
+                `;
+                wallGrid.appendChild(block);
+            });
+        }
+
+        formObj.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            const payload = {
+                name: document.getElementById('input-name').value.trim(),
+                text: document.getElementById('input-msg').value.trim()
+            };
+            dataCore.unshift(payload);
+            localStorage.setItem('_local_posts', JSON.stringify(dataCore));
+            updateWall();
+            formObj.reset();
+        });
+
+        updateWall();
+    </script>
+</body>
+</html>
